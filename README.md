@@ -25,17 +25,18 @@ della Ragioneria Generale dello Stato. Li abbiamo puliti, arricchiti e resi pubb
 
 ## Tre modi per accedere ai dati
 
-### 1. Via MCP (toolkit del Lab)
+### 1. Via MCP del Lab (`dataciviclab`)
 
 I dataset di questo repo (`siope_entrate`, `siope_uscite` e le anagrafiche
-`siope_anag_*_seed`) sono esposti dal server MCP centralizzato del Lab:
+`siope_anag_*_seed`) sono interrogabili con il server MCP `dataciviclab`
+([dcl-mcp](https://github.com/dataciviclab/dcl-mcp)):
 
-- `toolkit_find` / `toolkit_dataset_overview` — scoperta e schema
-- `toolkit_layer` — SQL arbitrario su clean/mart
-- `toolkit_registry_show repo=open-siope` — catalogo e stato run
+- `find(...)` / `explore(slug)` — scoperta, schema, anni e marts
+- `gcs_query(slug, sql)` — SQL sui parquet pubblicati (tabella `_data`)
+- per il catalogo e lo stato dei run in locale: `toolkit registry show open-siope`
 
-Il dataset consolidato `siope_bilancio_unificato` (entrate+uscite) è inoltre
-accessibile via SQL arbitrario dal server MCP clean-query del Lab.
+Il dataset consolidato `siope_bilancio_unificato` (entrate+uscite) si interroga
+allo stesso modo con `gcs_query`.
 
 ```
 "Quanto ha speso il Comune di Milano nel 2024?"

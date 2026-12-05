@@ -32,8 +32,8 @@ Layout GCS: `gs://dataciviclab-clean/siope/{slug}/{year}/` e
 
 - **Locale**: parquet in `out/data/clean|mart/` (dopo un run)
 - **GCS**: `gs://dataciviclab-clean/siope/` e `gs://dataciviclab-mart/siope/`
-- **MCP toolkit**: `toolkit_find`, `toolkit_dataset_overview`, `toolkit_layer`,
-  `toolkit_registry_show repo=open-siope` — vedi README
+- **MCP del Lab**: `find`, `explore`, `gcs_query` (server `dataciviclab`) —
+  vedi README; per il catalogo locale `toolkit registry show open-siope`
 
 ## Aggiornamento
 
