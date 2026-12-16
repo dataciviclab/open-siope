@@ -222,13 +222,19 @@
           "type": "VARCHAR",
           "role": "dimension",
           "semantic_type": "province_code"
+        },
+        {
+          "name": "codice_comune",
+          "type": "VARCHAR",
+          "role": "dimension",
+          "semantic_type": "municipality_code"
         }
       ],
       "mart_refs": [
         "siope_anag_comuni_seed__siope_anag_comuni_seed"
       ],
       "last_run": {
-        "at": "2026-12-16T12:33:24.884964+00:00",
+        "at": "2026-12-16T12:50:02.667492+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -287,6 +293,12 @@
           "semantic_type": "municipality_code"
         },
         {
+          "name": "codice_comune",
+          "type": "VARCHAR",
+          "role": "dimension",
+          "semantic_type": "municipality_code"
+        },
+        {
           "name": "codice_provincia",
           "type": "VARCHAR",
           "role": "dimension",
@@ -307,7 +319,7 @@
         "siope_anag_enti_seed__siope_anag_enti_seed"
       ],
       "last_run": {
-        "at": "2026-12-16T12:33:16.580226+00:00",
+        "at": "2026-12-16T12:49:59.422770+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }

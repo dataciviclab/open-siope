@@ -33,7 +33,7 @@ clean:
       column0: "VARCHAR"
       column1: "VARCHAR"
       column2: "VARCHAR"
-  required_columns: [codice_istat_comune, denominazione_comune, codice_provincia]
+  required_columns: [codice_istat_comune, codice_comune, denominazione_comune, codice_provincia]
   validate:
     min_rows: 7000
     not_null: [codice_provincia, codice_istat_comune, denominazione_comune]
@@ -47,7 +47,7 @@ mart:
   validate:
     table_rules:
       siope_anag_comuni_seed:
-        required_columns: [codice_istat_comune, denominazione_comune, codice_provincia]
+        required_columns: [codice_istat_comune, codice_comune, denominazione_comune, codice_provincia]
         primary_key: [codice_provincia, codice_istat_comune, denominazione_comune]
         not_null: [codice_provincia, codice_istat_comune, denominazione_comune]
         min_rows: 7000

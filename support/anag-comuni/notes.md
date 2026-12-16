@@ -11,7 +11,7 @@
 |---|---|
 | Righe raw | 8.226 |
 | Righe clean | 8.222 (4 righe duplicate esatte rimosse con `SELECT DISTINCT`) |
-| Colonne | 3: codice_istat_comune, denominazione_comune, codice_provincia |
+| Colonne | 4: codice_istat_comune, codice_comune, denominazione_comune, codice_provincia |
 
 Una riga = **una denominazione comunale in una provincia**.
 `primary_key = [codice_provincia, codice_istat_comune, denominazione_comune]`
@@ -27,9 +27,9 @@ Una riga = **una denominazione comunale in una provincia**.
 
 ## Quirk
 
-- `codice_istat_comune` è la **parte comunale a 3 cifre** del codice ISTAT; il
-  codice a 6 cifre si ottiene concatenando `codice_provincia` +
-  `codice_istat_comune` (es. Bologna `037` + `006` = `037006`).
-- Lo stesso codice provincia+comune può avere più denominazioni storiche
-  (comuni confluiti, es. Ledro, Savigno): la chiave include la denominazione.
+- `codice_comune` è la **parte comunale a 3 cifre**; `codice_istat_comune` è il
+  codice ISTAT completo a 6 cifre calcolato nel clean come
+  `codice_provincia || codice_comune` (es. Bologna `037` + `006` = `037006`).
+- Lo stesso codice ISTAT può avere più denominazioni storiche (comuni
+  confluiti, es. Ledro, Savigno): la chiave include la denominazione.
 - Il file è uno snapshot; `years: [2026]` è l'anno label del run.

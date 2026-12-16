@@ -51,8 +51,8 @@ Una riga = **ente × anno × periodo (mese) × codice voce**.
   Quindi `siope_bilancio_unificato` **non** è un’entrata/uscite sullo stesso
   perimetro: il saldo non va letto come saldo di finanza pubblica. Lo Stato
   centrale è pubblicato in BDAP, non in questi due bulk.
-- Attenzione al codice comune: `codice_istat_comune` nei seed è la parte a
-  3 cifre; il codice ISTAT a 6 cifre è `codice_provincia || codice_istat_comune`.
+- `codice_istat_comune` nel clean è il codice ISTAT completo a 6 cifre
+  (`codice_provincia || codice_comune` dal seed enti).
 
 ## Quirk
 

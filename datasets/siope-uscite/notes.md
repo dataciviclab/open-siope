@@ -54,8 +54,8 @@ Una riga = **ente × anno × periodo (mese) × codice voce**.
 - Le **entrate non contengono mai STA** (`siope_entrate`).
   Di conseguenza `siope_bilancio_unificato` mette a confronto due perimetri
   diversi; per lo Stato usare BDAP.
-- Nei seed `codice_istat_comune` è la parte a 3 cifre; il codice ISTAT a 6 cifre
-  è `codice_provincia || codice_istat_comune`.
+- `codice_istat_comune` nel clean è il codice ISTAT completo a 6 cifre
+  (`codice_provincia || codice_comune` dal seed enti).
 
 ## Quirk
 

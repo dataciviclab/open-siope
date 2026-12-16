@@ -39,7 +39,7 @@ clean:
       column6: "VARCHAR"
       column7: "VARCHAR"
       column8: "VARCHAR"
-  required_columns: [codice_ente, data_inizio, data_fine, codice_fiscale, denominazione_ente, codice_istat_comune, codice_provincia, popolazione, tipo_ente]
+  required_columns: [codice_ente, data_inizio, data_fine, codice_fiscale, denominazione_ente, codice_istat_comune, codice_comune, codice_provincia, popolazione, tipo_ente]
   validate:
     min_rows: 15000
     not_null: [codice_ente, data_inizio, data_fine]
@@ -53,7 +53,7 @@ mart:
   validate:
     table_rules:
       siope_anag_enti_seed:
-        required_columns: [codice_ente, data_inizio, data_fine, codice_fiscale, denominazione_ente, codice_istat_comune, codice_provincia, popolazione, tipo_ente]
+        required_columns: [codice_ente, data_inizio, data_fine, codice_fiscale, denominazione_ente, codice_istat_comune, codice_comune, codice_provincia, popolazione, tipo_ente]
         primary_key: [codice_ente, data_inizio, data_fine]
         not_null: [codice_ente, data_inizio, data_fine]
         min_rows: 15000
