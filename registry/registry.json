@@ -2,7 +2,7 @@
   "schema_version": 2,
   "repo": "open-siope",
   "source_repo": "dataciviclab/open-siope",
-  "updated_at": "2026-12-05",
+  "updated_at": "2026-12-16",
   "gcs": {
     "clean": "year",
     "prefix": "siope/"
@@ -26,7 +26,7 @@
         "end": 2026
       },
       "partitions": {
-        "2026": 18066
+        "2026": 18090
       },
       "columns": [
         {
@@ -69,7 +69,7 @@
         "siope_anag_codgest_entrate_seed__siope_anag_codgest_entrate_seed"
       ],
       "last_run": {
-        "at": "2026-12-05T15:23:08.244936+00:00",
+        "at": "2026-12-16T12:33:18.969537+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -140,7 +140,7 @@
         "siope_anag_codgest_uscite_seed__siope_anag_codgest_uscite_seed"
       ],
       "last_run": {
-        "at": "2026-12-05T15:23:12.962378+00:00",
+        "at": "2026-12-16T12:33:20.660277+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -180,7 +180,7 @@
         "siope_anag_comparti_seed__siope_anag_comparti_seed"
       ],
       "last_run": {
-        "at": "2026-12-05T15:22:50.751946+00:00",
+        "at": "2026-12-16T12:33:12.566148+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -202,7 +202,7 @@
         "end": 2026
       },
       "partitions": {
-        "2026": 8226
+        "2026": 8222
       },
       "columns": [
         {
@@ -228,7 +228,7 @@
         "siope_anag_comuni_seed__siope_anag_comuni_seed"
       ],
       "last_run": {
-        "at": "2026-12-05T15:23:21.725010+00:00",
+        "at": "2026-12-16T12:33:24.884964+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -307,7 +307,7 @@
         "siope_anag_enti_seed__siope_anag_enti_seed"
       ],
       "last_run": {
-        "at": "2026-12-05T15:23:00.892937+00:00",
+        "at": "2026-12-16T12:33:16.580226+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -368,7 +368,7 @@
         "siope_anag_reg_prov_seed__siope_anag_reg_prov_seed"
       ],
       "last_run": {
-        "at": "2026-12-05T15:23:17.810849+00:00",
+        "at": "2026-12-16T12:33:23.023461+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -413,7 +413,7 @@
         "siope_anag_sottocomparti_seed__siope_anag_sottocomparti_seed"
       ],
       "last_run": {
-        "at": "2026-12-05T15:22:56.332480+00:00",
+        "at": "2026-12-16T12:33:14.774319+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -421,7 +421,7 @@
     {
       "slug": "siope_bilancio_unificato",
       "name": "Siope Bilancio Unificato",
-      "description": "Bilancio unificato ANNUALE entrate+uscite di tutti gli enti pubblici (2021-2026) — aggregazione per ente e voce, con colonna lato. Legge i clean mensili di entrate/uscite (tutti i comparti).",
+      "description": "Bilancio unificato ANNUALE entrate+uscite degli enti pubblici (2021-2026) — aggregazione per ente e voce, con colonna lato. Legge i clean mensili di entrate/uscite; il perimetro non e' omogeneo: le uscite includono STATO fino al 2024, le entrate mai.",
       "source_id": "siope",
       "tags": [
         "finanza-pubblica",
@@ -565,7 +565,7 @@
     {
       "slug": "siope_entrate",
       "name": "Siope Entrate",
-      "description": "Entrate mensili di tutti gli enti pubblici italiani (comuni, regioni, ASL, universita') dal 2021 — importi per codice SIOPE, arricchite con anagrafica enti e territorio.",
+      "description": "Entrate mensili degli enti pubblici italiani (comuni, regioni, ASL, universita'; il comparto STATO non e' nel bulk SIOPE) dal 2021 — importi per codice SIOPE, arricchite con anagrafica enti e territorio.",
       "source_id": "siope",
       "tags": [
         "finanza-pubblica",
@@ -709,7 +709,7 @@
     {
       "slug": "siope_uscite",
       "name": "Siope Uscite",
-      "description": "Uscite mensili di tutti gli enti pubblici italiani (comuni, regioni, ASL, universita') dal 2021 — importi per codice SIOPE, arricchite con anagrafica enti e territorio.",
+      "description": "Uscite mensili degli enti pubblici italiani (comuni, regioni, ASL, universita'; il comparto STATO e' presente solo fino al 2024) dal 2021 — importi per codice SIOPE, arricchite con anagrafica enti e territorio.",
       "source_id": "siope",
       "tags": [
         "finanza-pubblica",
@@ -862,49 +862,80 @@
       "dataset": "siope_anag_codgest_entrate_seed",
       "table": "siope_anag_codgest_entrate_seed",
       "layout": "year",
-      "year": 2026
+      "year": 2026,
+      "primary_key": [
+        "codice_voce",
+        "codice_gestione",
+        "data_inizio",
+        "data_fine"
+      ]
     },
     {
       "slug": "siope_anag_codgest_uscite_seed__siope_anag_codgest_uscite_seed",
       "dataset": "siope_anag_codgest_uscite_seed",
       "table": "siope_anag_codgest_uscite_seed",
       "layout": "year",
-      "year": 2026
+      "year": 2026,
+      "primary_key": [
+        "codice_voce",
+        "codice_gestione",
+        "data_inizio",
+        "data_fine"
+      ]
     },
     {
       "slug": "siope_anag_comparti_seed__siope_anag_comparti_seed",
       "dataset": "siope_anag_comparti_seed",
       "table": "siope_anag_comparti_seed",
       "layout": "year",
-      "year": 2026
+      "year": 2026,
+      "primary_key": [
+        "codice_comparto"
+      ]
     },
     {
       "slug": "siope_anag_comuni_seed__siope_anag_comuni_seed",
       "dataset": "siope_anag_comuni_seed",
       "table": "siope_anag_comuni_seed",
       "layout": "year",
-      "year": 2026
+      "year": 2026,
+      "primary_key": [
+        "codice_provincia",
+        "codice_istat_comune",
+        "denominazione_comune"
+      ]
     },
     {
       "slug": "siope_anag_enti_seed__siope_anag_enti_seed",
       "dataset": "siope_anag_enti_seed",
       "table": "siope_anag_enti_seed",
       "layout": "year",
-      "year": 2026
+      "year": 2026,
+      "primary_key": [
+        "codice_ente",
+        "data_inizio",
+        "data_fine"
+      ]
     },
     {
       "slug": "siope_anag_reg_prov_seed__siope_anag_reg_prov_seed",
       "dataset": "siope_anag_reg_prov_seed",
       "table": "siope_anag_reg_prov_seed",
       "layout": "year",
-      "year": 2026
+      "year": 2026,
+      "primary_key": [
+        "codice_provincia"
+      ]
     },
     {
       "slug": "siope_anag_sottocomparti_seed__siope_anag_sottocomparti_seed",
       "dataset": "siope_anag_sottocomparti_seed",
       "table": "siope_anag_sottocomparti_seed",
       "layout": "year",
-      "year": 2026
+      "year": 2026,
+      "primary_key": [
+        "codice_sottocomparto"
+      ]
     },
     {
       "slug": "siope_bilancio_unificato__mart_anno_comparto",
@@ -937,15 +968,18 @@
       "primary_key": [
         "anno",
         "regione",
-        "comparto",
-        "lato"
+        "comparto"
       ]
     },
     {
       "slug": "siope_bilancio_unificato__mart_trend",
       "dataset": "siope_bilancio_unificato",
       "table": "mart_trend",
-      "layout": "flat"
+      "layout": "flat",
+      "primary_key": [
+        "regione",
+        "comparto"
+      ]
     },
     {
       "slug": "siope_entrate__mart_anno_comparto",

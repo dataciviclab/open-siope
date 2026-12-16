@@ -69,4 +69,5 @@ in dataset-incubator, che ne produce anche i mart analitici (sintesi, trend, ent
 - i mart detail mensili non sono generati di default (artifact CI più compatto)
 - per confronti descrittivi sui totali, usare come base `is_titolo_9 = false`
 - gli importi originari sono in centesimi di euro
+- il comparto STATO è assente dal bulk entrate (tutti gli anni) e dal bulk uscite 2025–2026; presente in uscite 2021–2024. Il saldo entrate−uscite non è un saldo consolidato della PA: usare BDAP per lo Stato centrale
 - i dati SIOPE sono aggiornati a cadenza mensile dalla fonte; il progetto va rieseguito periodicamente

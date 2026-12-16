@@ -35,14 +35,24 @@ clean:
       column2: "VARCHAR"
       column3: "VARCHAR"
       column4: "VARCHAR"
-  validate: {}
+  required_columns: [area_geografica, codice_regione, regione, codice_provincia, provincia]
+  validate:
+    min_rows: 100
+    not_null: [codice_provincia]
+    primary_key: [codice_provincia]
 
 mart:
   tables:
     - name: "siope_anag_reg_prov_seed"
       sql: "sql/mart.sql"
   required_tables: ["siope_anag_reg_prov_seed"]
-  validate: {}
+  validate:
+    table_rules:
+      siope_anag_reg_prov_seed:
+        required_columns: [area_geografica, codice_regione, regione, codice_provincia, provincia]
+        primary_key: [codice_provincia]
+        not_null: [codice_provincia]
+        min_rows: 100
 
 validation:
   fail_on_error: true

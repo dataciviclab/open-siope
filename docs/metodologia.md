@@ -18,7 +18,9 @@ La pipeline segue il contract del `toolkit`:
 
 ## Regole metodologiche iniziali
 
-- il perimetro copre `2021-2026`; il `clean` copre tutti i comparti SIOPE (PRO, REG, SAN, UNI, STA, CDC, VSN, ...), i `mart` per-comparto sono generati per i 4 principali (PRO/REG/SAN/UNI)
+- il perimetro copre `2021-2026`; il `clean` copre i comparti SIOPE presenti nel bulk (PRO, REG, SAN, UNI, STA solo nelle uscite 2021–2024, CDC, VSN, ...), i `mart` per-comparto sono generati per i 4 principali (PRO/REG/SAN/UNI)
+- **perimetro STATO**: il bulk `SIOPE_ENTRATE` non contiene mai `STA`; il bulk `SIOPE_USCITE` lo contiene 2021–2024 (es. 689,04 mld € nel 2024) ma non nel 2025–2026. Lo Stato centrale si trova in BDAP, non in questi due bulk; entrate e uscite non vanno confrontate come saldo consolidato della PA.
+- `codice_istat_comune` nei seed anagrafici è la parte comunale a 3 cifre; il codice ISTAT a 6 cifre si ottiene concatenando `codice_provincia` + `codice_istat_comune` (es. Milano `015` + `146`).
 - entrate e uscite hanno entrambe notebook di analisi e verifica
 - il dataset consolidato `siope_bilancio_unificato` e' ora gestito dal compose in [dataset-incubator](https://github.com/dataciviclab/dataset-incubator/tree/main/candidates/siope-bilancio-unificato) (v. [pipeline.md](pipeline.md))
 - il terzo campo delle entrate viene trattato come `periodo` (`01..12`), non come `codice_gestione`

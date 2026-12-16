@@ -6,7 +6,7 @@ dataset:
   source_id: "siope"
   tags: [finanza-pubblica, siope, bilancio, unificato]
   category: finanza-pubblica
-  description: "Bilancio unificato ANNUALE entrate+uscite di tutti gli enti pubblici (2021-2026) — aggregazione per ente e voce, con colonna lato. Legge i clean mensili di entrate/uscite (tutti i comparti)."
+  description: "Bilancio unificato ANNUALE entrate+uscite degli enti pubblici (2021-2026) — aggregazione per ente e voce, con colonna lato. Legge i clean mensili di entrate/uscite; il perimetro non e' omogeneo: le uscite includono STATO fino al 2024, le entrate mai."
   years: [2021, 2022, 2023, 2024, 2025, 2026]
 
 raw:
@@ -77,12 +77,19 @@ mart:
         not_null: ["anno", "comparto", "lato", "importo_eur"]
       mart_sintesi:
         min_rows: 10
-        primary_key: ["anno", "regione", "comparto", "lato"]
+        required_columns: ["anno", "regione", "comparto", "enti", "entrate_eur", "uscite_eur", "saldo_eur", "rapporto_uscite_entrate_pct"]
+        primary_key: ["anno", "regione", "comparto"]
+        not_null: ["anno", "regione", "comparto"]
       mart_trend:
         min_rows: 5
+        required_columns: ["regione", "comparto", "primo_anno", "ultimo_anno", "anni_coperti", "entrate_iniziali_mld", "entrate_finali_mld", "delta_entrate_mld", "cagr_entrate_pct", "cagr_uscite_pct", "segnale_trend_entrate", "ultimo_anno_parziale", "mesi_ultimo_anno_parziale"]
+        primary_key: ["regione", "comparto"]
+        not_null: ["regione", "comparto"]
       mart_enti:
         min_rows: 100
+        required_columns: ["anno", "codice_ente", "denominazione_ente", "tipo_ente", "codice_istat_comune", "provincia", "regione", "comparto", "entrate_eur", "uscite_eur", "saldo_eur", "media_entrate_per_tipo", "media_uscite_per_tipo", "std_entrate_per_tipo", "percentile_entrate", "percentile_uscite", "fascia_entrate"]
         primary_key: ["anno", "codice_ente"]
+        not_null: ["anno", "codice_ente"]
 
 validation:
   fail_on_error: true

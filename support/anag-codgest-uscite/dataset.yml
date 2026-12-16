@@ -36,14 +36,24 @@ clean:
       column2: "VARCHAR"
       column3: "VARCHAR"
       column4: "VARCHAR"
-  validate: {}
+  required_columns: [codice_voce, codice_gestione, descrizione_codice, data_inizio, data_fine, is_titolo_9, macro_categoria, macro_area]
+  validate:
+    min_rows: 18000
+    not_null: [codice_voce, codice_gestione, data_inizio, data_fine]
+    primary_key: [codice_voce, codice_gestione, data_inizio, data_fine]
 
 mart:
   tables:
     - name: "siope_anag_codgest_uscite_seed"
       sql: "sql/mart.sql"
   required_tables: ["siope_anag_codgest_uscite_seed"]
-  validate: {}
+  validate:
+    table_rules:
+      siope_anag_codgest_uscite_seed:
+        required_columns: [codice_voce, codice_gestione, descrizione_codice, data_inizio, data_fine, is_titolo_9, macro_categoria, macro_area]
+        primary_key: [codice_voce, codice_gestione, data_inizio, data_fine]
+        not_null: [codice_voce, codice_gestione, data_inizio, data_fine]
+        min_rows: 18000
 
 validation:
   fail_on_error: true
