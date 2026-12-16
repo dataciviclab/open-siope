@@ -40,29 +40,33 @@ sincronizza i parquet su GCS, genera `registry/registry.json` e apre una PR draf
 
 | Layer | Descrizione |
 |---|---|
-| `clean` | 18 colonne: dati mensili + territorio, comparto, classificazione |
-| `mart_pro` | aggregato voci + territorio (comuni, PRO) |
-| `mart_reg` | regioni e province autonome |
-| `mart_san` | ASL, AO, IRCCS |
-| `mart_uni` | atenei e dipartimenti |
-| `mart_sintesi` | scheda ente annuale: totale, totale no-titolo9, n voci, n mesi |
-| `mart_trend` | multi-anno per ente: first/last, delta, variazione %, CAGR |
+| `clean` | 20 colonne: dati mensili + ente, territorio, comparto/sottocomparto e classificazione |
+| `mart_anno_comparto` | anno × codice_comparto × macro_categoria × is_titolo_9 |
+| `mart_ente` | anno × codice_ente, con breakdown per macro-categoria e benchmark tra enti |
 
 ## Output — Uscite
 
 | Layer | Descrizione |
 |---|---|
-| `clean` | 19 colonne: dati mensili + territorio, comparto, classificazione |
-| `mart_pro` | aggregato voci + territorio (comuni, PRO) |
-| `mart_reg` | regioni e province autonome |
-| `mart_san` | ASL, AO, IRCCS |
-| `mart_uni` | atenei e dipartimenti |
-| `mart_sintesi` | scheda ente annuale: totale, totale no-titolo9, n voci, n mesi |
-| `mart_trend` | multi-anno per ente: first/last, delta, variazione %, CAGR |
+| `clean` | 21 colonne: dati mensili + ente, territorio, comparto/sottocomparto, macro_area e classificazione |
+| `mart_anno_comparto` | anno × codice_comparto × macro_categoria × macro_area × is_titolo_9 |
+| `mart_ente` | anno × codice_ente, con breakdown per macro-categoria e benchmark tra enti |
 
-Il dataset consolidato `siope_bilancio_unificato` (UNION ALL di entrate+uscite)
-è ora gestito dal compose [`siope-bilancio-unificato`](https://github.com/dataciviclab/dataset-incubator/tree/main/candidates/siope-bilancio-unificato)
-in dataset-incubator, che ne produce anche i mart analitici (sintesi, trend, enti).
+## Output — Bilancio unificato
+
+`siope_bilancio_unificato` (in `datasets/siope-bilancio/`) unisce i clean di
+entrate e uscite per lato (`entrate`/`uscite`), anno, ente e voce:
+
+| Layer | Descrizione |
+|---|---|
+| `clean` | 20 colonne: lato + aggregazione annuale per ente/voce (`n_periodi` = mesi coperti) |
+| `mart_anno_comparto` | anno × comparto × lato × macro_categoria × is_titolo_9 |
+| `mart_sintesi` | anno × regione × comparto (entrate/uscite/saldo) |
+| `mart_trend` | regione × comparto (solo anni con `n_periodi >= 12`) |
+| `mart_enti` | anno × codice_ente, con benchmark per `tipo_ente` |
+
+Il compose legge i clean di entrate/uscite del repo; la migrazione a
+`support` + `raw.enabled: false` è un follow-up.
 
 ## Limiti noti
 

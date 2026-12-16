@@ -55,8 +55,8 @@ mensili, `n_periodi` = mesi distinti).
 - `lato` nei due clean originali è `entrate`/`uscite`; nel compose viene unito in
   una sola tabella.
 - `codice_istat_comune` nel clean è il codice ISTAT completo a 6 cifre
-  (`codice_provincia || codice_comune` dai seed); il seed enti espone anche
-  `codice_comune` (parte a 3 cifre).
+  (`codice_provincia || codice_comune_suffisso` dai seed); il seed enti espone anche
+  `codice_comune_suffisso` (parte a 3 cifre).
 - Dichiara due `raw.sources` `local_file` (che copiano i clean di entrate/uscite)
   ma `clean.sql` legge direttamente i parquet clean con la path `{year}`, non
   `raw_input`: i due percorsi devono restare allineati.

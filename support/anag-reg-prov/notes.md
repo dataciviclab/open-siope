@@ -20,7 +20,7 @@ Una riga = **una provincia** con regione e area geografica di appartenenza.
 
 ## Qualità (run 2026-12-16)
 
-- `required_columns`: tutte; `not_null`: `codice_provincia`, `codice_regione`.
+- `required_columns`: tutte; `not_null`: `codice_provincia`.
 - I codici provincia sono a 3 cifre con zeri iniziali (`001`, `015`, ...):
   restano stringa, non convertirli in interi.
 

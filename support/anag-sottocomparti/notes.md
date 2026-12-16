@@ -19,7 +19,7 @@ Una riga = **un sottocomparto SIOPE**, con il comparto di appartenenza.
 
 ## Qualità (run 2026-12-16)
 
-- `required_columns`: tutte; `not_null`: `codice_sottocomparto`, `codice_comparto`.
+- `required_columns`: tutte; `not_null`: `codice_sottocomparto`.
 - `codice_comparto` rimanda a `siope_anag_comparti_seed`.
 
 ## Mart

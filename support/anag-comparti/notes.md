@@ -17,7 +17,7 @@ Una riga = **un comparto SIOPE**.
 
 ## Qualità (run 2026-12-16)
 
-- `required_columns`: entrambe; `not_null`: entrambe.
+- `required_columns`: entrambe; `not_null`: `codice_comparto`.
 - Descrizioni uniche per codice (24/24).
 
 ## Mart

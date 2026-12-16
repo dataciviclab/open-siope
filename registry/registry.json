@@ -69,7 +69,7 @@
         "siope_anag_codgest_entrate_seed__siope_anag_codgest_entrate_seed"
       ],
       "last_run": {
-        "at": "2026-12-16T12:33:18.969537+00:00",
+        "at": "2026-12-16T12:51:45.344593+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -140,7 +140,7 @@
         "siope_anag_codgest_uscite_seed__siope_anag_codgest_uscite_seed"
       ],
       "last_run": {
-        "at": "2026-12-16T12:33:20.660277+00:00",
+        "at": "2026-12-16T12:51:46.449319+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -180,7 +180,7 @@
         "siope_anag_comparti_seed__siope_anag_comparti_seed"
       ],
       "last_run": {
-        "at": "2026-12-16T12:33:12.566148+00:00",
+        "at": "2026-12-16T12:51:39.759905+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -224,17 +224,16 @@
           "semantic_type": "province_code"
         },
         {
-          "name": "codice_comune",
+          "name": "codice_comune_suffisso",
           "type": "VARCHAR",
-          "role": "dimension",
-          "semantic_type": "municipality_code"
+          "role": "dimension"
         }
       ],
       "mart_refs": [
         "siope_anag_comuni_seed__siope_anag_comuni_seed"
       ],
       "last_run": {
-        "at": "2026-12-16T12:50:02.667492+00:00",
+        "at": "2026-12-16T13:10:08.410971+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -293,10 +292,9 @@
           "semantic_type": "municipality_code"
         },
         {
-          "name": "codice_comune",
+          "name": "codice_comune_suffisso",
           "type": "VARCHAR",
-          "role": "dimension",
-          "semantic_type": "municipality_code"
+          "role": "dimension"
         },
         {
           "name": "codice_provincia",
@@ -319,7 +317,7 @@
         "siope_anag_enti_seed__siope_anag_enti_seed"
       ],
       "last_run": {
-        "at": "2026-12-16T12:49:59.422770+00:00",
+        "at": "2026-12-16T13:10:05.310430+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -380,7 +378,7 @@
         "siope_anag_reg_prov_seed__siope_anag_reg_prov_seed"
       ],
       "last_run": {
-        "at": "2026-12-16T12:33:23.023461+00:00",
+        "at": "2026-12-16T12:51:48.204189+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -425,7 +423,7 @@
         "siope_anag_sottocomparti_seed__siope_anag_sottocomparti_seed"
       ],
       "last_run": {
-        "at": "2026-12-16T12:33:14.774319+00:00",
+        "at": "2026-12-16T12:51:41.871549+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
