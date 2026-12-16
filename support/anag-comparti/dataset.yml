@@ -32,14 +32,24 @@ clean:
     columns:
       column0: "VARCHAR"
       column1: "VARCHAR"
-  validate: {}
+  required_columns: [codice_comparto, descrizione_comparto]
+  validate:
+    min_rows: 20
+    not_null: [codice_comparto]
+    primary_key: [codice_comparto]
 
 mart:
   tables:
     - name: "siope_anag_comparti_seed"
       sql: "sql/mart.sql"
   required_tables: ["siope_anag_comparti_seed"]
-  validate: {}
+  validate:
+    table_rules:
+      siope_anag_comparti_seed:
+        required_columns: [codice_comparto, descrizione_comparto]
+        primary_key: [codice_comparto]
+        not_null: [codice_comparto]
+        min_rows: 20
 
 validation:
   fail_on_error: true

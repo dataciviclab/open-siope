@@ -39,14 +39,24 @@ clean:
       column6: "VARCHAR"
       column7: "VARCHAR"
       column8: "VARCHAR"
-  validate: {}
+  required_columns: [codice_ente, data_inizio, data_fine, codice_fiscale, denominazione_ente, codice_istat_comune, codice_comune_suffisso, codice_provincia, popolazione, tipo_ente]
+  validate:
+    min_rows: 15000
+    not_null: [codice_ente, data_inizio, data_fine]
+    primary_key: [codice_ente, data_inizio, data_fine]
 
 mart:
   tables:
     - name: "siope_anag_enti_seed"
       sql: "sql/mart.sql"
   required_tables: ["siope_anag_enti_seed"]
-  validate: {}
+  validate:
+    table_rules:
+      siope_anag_enti_seed:
+        required_columns: [codice_ente, data_inizio, data_fine, codice_fiscale, denominazione_ente, codice_istat_comune, codice_comune_suffisso, codice_provincia, popolazione, tipo_ente]
+        primary_key: [codice_ente, data_inizio, data_fine]
+        not_null: [codice_ente, data_inizio, data_fine]
+        min_rows: 15000
 
 validation:
   fail_on_error: true

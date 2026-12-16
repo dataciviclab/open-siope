@@ -33,14 +33,24 @@ clean:
       column0: "VARCHAR"
       column1: "VARCHAR"
       column2: "VARCHAR"
-  validate: {}
+  required_columns: [codice_sottocomparto, descrizione_sottocomparto, codice_comparto]
+  validate:
+    min_rows: 50
+    not_null: [codice_sottocomparto]
+    primary_key: [codice_sottocomparto]
 
 mart:
   tables:
     - name: "siope_anag_sottocomparti_seed"
       sql: "sql/mart.sql"
   required_tables: ["siope_anag_sottocomparti_seed"]
-  validate: {}
+  validate:
+    table_rules:
+      siope_anag_sottocomparti_seed:
+        required_columns: [codice_sottocomparto, descrizione_sottocomparto, codice_comparto]
+        primary_key: [codice_sottocomparto]
+        not_null: [codice_sottocomparto]
+        min_rows: 50
 
 validation:
   fail_on_error: true

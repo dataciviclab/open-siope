@@ -6,7 +6,7 @@ dataset:
   source_id: "siope"
   tags: [finanza-pubblica, siope, entrate, bilancio, enti-pubblici]
   category: finanza-pubblica
-  description: "Entrate mensili di tutti gli enti pubblici italiani (comuni, regioni, ASL, universita') dal 2021 — importi per codice SIOPE, arricchite con anagrafica enti e territorio."
+  description: "Entrate mensili degli enti pubblici italiani (comuni, regioni, ASL, universita'; il comparto STATO non e' nel bulk SIOPE) dal 2021 — importi per codice SIOPE, arricchite con anagrafica enti e territorio."
   years: [2021, 2022, 2023, 2024, 2025, 2026]
 
 raw:

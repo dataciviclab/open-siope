@@ -15,6 +15,12 @@ della Ragioneria Generale dello Stato. Li abbiamo puliti, arricchiti e resi pubb
 | **Voci uscite** | ~2.700 codici (personale, beni, investimenti, interessi...) |
 | **Comparti** | PRO (territorio) · REG (regioni) · SAN (sanità) · UNI (università) |
 
+> **Perimetro — leggere prima dei totali.** Il comparto **STATO** non è nel bulk
+> `SIOPE_ENTRATE` (nessun anno) e nel bulk `SIOPE_USCITE` c’è solo fino al 2024
+> (assente nel 2025–2026). Quindi `siope_entrate` e `siope_uscite` non coprono
+> lo stesso perimetro e il saldo entrate−uscite di `siope_bilancio_unificato`
+> **non è** un saldo consolidato della PA. Per lo Stato centrale usare BDAP.
+
 ## Esempi di domande
 
 - **Quanto spende il tuo comune in manutenzione strade?** E in refezione scolastica?
