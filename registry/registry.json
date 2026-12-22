@@ -2,7 +2,7 @@
   "schema_version": 2,
   "repo": "open-siope",
   "source_repo": "dataciviclab/open-siope",
-  "updated_at": "2026-12-16",
+  "updated_at": "2026-12-22",
   "gcs": {
     "clean": "year",
     "prefix": "siope/"
@@ -69,7 +69,7 @@
         "siope_anag_codgest_entrate_seed__siope_anag_codgest_entrate_seed"
       ],
       "last_run": {
-        "at": "2026-12-16T13:14:18.733969+00:00",
+        "at": "2026-12-22T12:18:58.258014+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -140,7 +140,7 @@
         "siope_anag_codgest_uscite_seed__siope_anag_codgest_uscite_seed"
       ],
       "last_run": {
-        "at": "2026-12-16T13:14:23.357835+00:00",
+        "at": "2026-12-22T12:19:03.030888+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -180,7 +180,7 @@
         "siope_anag_comparti_seed__siope_anag_comparti_seed"
       ],
       "last_run": {
-        "at": "2026-12-16T13:14:04.549154+00:00",
+        "at": "2026-12-22T12:19:08.078275+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -233,7 +233,7 @@
         "siope_anag_comuni_seed__siope_anag_comuni_seed"
       ],
       "last_run": {
-        "at": "2026-12-16T13:14:32.410365+00:00",
+        "at": "2026-12-22T12:19:12.396080+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -317,7 +317,7 @@
         "siope_anag_enti_seed__siope_anag_enti_seed"
       ],
       "last_run": {
-        "at": "2026-12-16T13:14:13.929849+00:00",
+        "at": "2026-12-22T12:19:15.901040+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -378,7 +378,7 @@
         "siope_anag_reg_prov_seed__siope_anag_reg_prov_seed"
       ],
       "last_run": {
-        "at": "2026-12-16T13:14:27.983916+00:00",
+        "at": "2026-12-22T12:19:19.840688+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -423,7 +423,7 @@
         "siope_anag_sottocomparti_seed__siope_anag_sottocomparti_seed"
       ],
       "last_run": {
-        "at": "2026-12-16T13:14:10.187722+00:00",
+        "at": "2026-12-22T12:19:23.190863+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -448,9 +448,9 @@
         "2021": 1247347,
         "2022": 1257281,
         "2023": 1212841,
-        "2024": 1317172,
-        "2025": 1343734,
-        "2026": 1327333
+        "2024": 1317174,
+        "2025": 1343742,
+        "2026": 1340542
       },
       "columns": [
         {
@@ -567,7 +567,7 @@
         "siope_bilancio_unificato__mart_enti"
       ],
       "last_run": {
-        "at": "2026-12-16T13:37:38.031617+00:00",
+        "at": "2026-12-22T12:41:27.217804+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -593,9 +593,9 @@
         "2021": 4072951,
         "2022": 4060149,
         "2023": 3983152,
-        "2024": 4261540,
-        "2025": 4290774,
-        "2026": 4304823
+        "2024": 4261543,
+        "2025": 4290801,
+        "2026": 4314061
       },
       "columns": [
         {
@@ -711,7 +711,7 @@
         "siope_entrate__mart_ente"
       ],
       "last_run": {
-        "at": "2026-12-16T13:20:07.337542+00:00",
+        "at": "2026-12-22T12:24:45.526619+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -737,9 +737,9 @@
         "2021": 7980508,
         "2022": 8084463,
         "2023": 7855196,
-        "2024": 8507789,
-        "2025": 8714561,
-        "2026": 9017305
+        "2024": 8507792,
+        "2025": 8714593,
+        "2026": 9028522
       },
       "columns": [
         {
@@ -860,7 +860,7 @@
         "siope_uscite__mart_ente"
       ],
       "last_run": {
-        "at": "2026-12-16T13:32:16.376953+00:00",
+        "at": "2026-12-22T12:36:35.580438+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
