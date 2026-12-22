@@ -1,5 +1,6 @@
 out/
 .tmp/
+batch.txt
 dist/observable/
 .venv/
 __pycache__/

@@ -15,6 +15,9 @@ Eseguire prima i support seed:
 
 ```bash
 make seeds
+make run-all       # seeds + batch entrate → uscite → bilancio
+make run-all YEARS=latest   # solo ultimo anno configurato (o lista: YEARS=2026,2025)
+make run-raw|run-clean|run-mart  # un solo layer (input in locale)
 ```
 
 Poi i dataset principali:
