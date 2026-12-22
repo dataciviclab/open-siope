@@ -12,6 +12,11 @@ on:
     # Mensile: 5 del mese alle 6:00 UTC
     - cron: "0 6 5 * *"
   workflow_dispatch:
+    inputs:
+      years:
+        description: "Anni per il run: vuoto = default; 'latest' = ultimo anno configurato; oppure lista (es. 2026,2025)."
+        required: false
+        default: ""
 
 concurrency:
   group: siope-pipeline-${{ github.event.pull_request.number || github.ref || 'schedule' }}
@@ -23,6 +28,7 @@ jobs:
     with:
       repo-slug: siope
       run-command: make run-all
+      years: ${{ inputs.years }}
       verify-command: make verify
       extra-env: |
         DUCKDB_MEMORY_LIMIT=1.5GB
