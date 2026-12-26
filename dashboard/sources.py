@@ -2,12 +2,11 @@
 
 from __future__ import annotations
 
-import streamlit as st
 from pathlib import Path
 
+import streamlit as st
 from lab_connectors.duckdb.queries import (
-    load_clean,
-    load_mart_flat as _load_mart_flat,
+    load_mart_table,
     query_clean,
     years_from_registry,
 )
@@ -24,20 +23,12 @@ _registry_by_slug = {ds.slug: ds for ds in _registry.datasets}
 
 # ── bilancio unificato ──────────────────────────────────────────────
 
-@st.cache_data(ttl=3600, show_spinner="Caricamento bilancio…")
-def load_bilancio(years: tuple[int, ...] = tuple(YEARS)):
-    return load_clean("siope_bilancio_unificato", list(years), prefix=PREFIX)
-
 
 def query_bilancio(sql: str, years: tuple[int, ...] = tuple(YEARS)):
     return query_clean("siope_bilancio_unificato", sql, list(years), prefix=PREFIX)
 
 
 # ── entrate ─────────────────────────────────────────────────────────
-
-@st.cache_data(ttl=3600, show_spinner="Caricamento entrate…")
-def load_entrate(years: tuple[int, ...] = tuple(YEARS)):
-    return load_clean("siope_entrate", list(years), prefix=PREFIX)
 
 
 def query_entrate(sql: str, years: tuple[int, ...] = tuple(YEARS)):
@@ -46,40 +37,47 @@ def query_entrate(sql: str, years: tuple[int, ...] = tuple(YEARS)):
 
 # ── uscite ──────────────────────────────────────────────────────────
 
-@st.cache_data(ttl=3600, show_spinner="Caricamento uscite…")
-def load_uscite(years: tuple[int, ...] = tuple(YEARS)):
-    return load_clean("siope_uscite", list(years), prefix=PREFIX)
-
 
 def query_uscite(sql: str, years: tuple[int, ...] = tuple(YEARS)):
     return query_clean("siope_uscite", sql, list(years), prefix=PREFIX)
 
 
-# ── support seeds ───────────────────────────────────────────────────
+# ── anagrafica enti (MART) ──────────────────────────────────────────
 
-_SEED_SLUGS = [
-    "siope_anag_codgest_entrate_seed",
-    "siope_anag_codgest_uscite_seed",
-    "siope_anag_comparti_seed",
-    "siope_anag_comuni_seed",
-    "siope_anag_enti_seed",
-    "siope_anag_reg_prov_seed",
-    "siope_anag_sottocomparti_seed",
-]
+_ANAG_ENTI_SLUG = "siope_anag_enti_seed"
+_ANAG_ENTI_TABLE = "siope_anag_enti_seed"
 
 
-@st.cache_data(ttl=3600, show_spinner="Caricamento anagrafiche…")
-def load_seeds():
-    import pandas as pd
+def _registry_year(slug: str, default: int) -> int:
+    dataset = _registry_by_slug.get(slug)
+    period = getattr(dataset, "period", None) if dataset is not None else None
+    if isinstance(period, dict):
+        end = period.get("end")
+    else:
+        end = getattr(period, "end", None)
+    return int(end) if end else default
 
-    frames = []
-    for slug in _SEED_SLUGS:
-        try:
-            df = load_clean(slug, [2026], prefix=PREFIX)
-            frames.append(df)
-        except Exception:
-            pass
-    return pd.concat(frames, ignore_index=True) if frames else pd.DataFrame()
+
+# L'anagrafica popolazione SIOPE ha un'unica partizione (2026): è uno
+# snapshot unico, usato come riferimento per tutti gli anni del grafico.
+ANAG_ENTI_YEAR = _registry_year(_ANAG_ENTI_SLUG, 2026)
+
+
+@st.cache_data(ttl=3600, show_spinner=False)
+def load_anagrafica_enti():
+    """Anagrafica enti (popolazione) dal MART pubblico.
+
+    Usa l'unica partizione disponibile (``ANAG_ENTI_YEAR``, oggi 2026) come
+    riferimento per tutti gli anni del grafico: la popolazione è uno snapshot,
+    non un dato annuale.
+    """
+    return load_mart_table(
+        _ANAG_ENTI_SLUG,
+        _ANAG_ENTI_TABLE,
+        ANAG_ENTI_YEAR,
+        prefix=PREFIX,
+        registry=_registry,
+    )
 
 
 @st.cache_data(ttl=3600, show_spinner=False)

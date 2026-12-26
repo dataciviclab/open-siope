@@ -2,8 +2,13 @@
 
 import pandas as pd
 import streamlit as st
-from lab_connectors.formatters import fmt_num
-from sources import query_bilancio, YEARS, get_comparti, load_clean
+from sources import (
+    ANAG_ENTI_YEAR,
+    YEARS,
+    get_comparti,
+    load_anagrafica_enti,
+    query_bilancio,
+)
 
 st.title("🏛️ Enti")
 
@@ -76,6 +81,7 @@ if not df_tipo.empty:
 
 # ── Scatter: Importo vs Popolazione (solo per COMUNE) ─────────────
 st.subheader("📍 Importo vs Popolazione (Comuni)")
+st.caption(f"Popolazione di riferimento: anagrafica SIOPE {ANAG_ENTI_YEAR}")
 
 df_scatter_base = query_bilancio(f"""
     SELECT
@@ -89,7 +95,7 @@ df_scatter_base = query_bilancio(f"""
     GROUP BY codice_ente, denominazione_ente, regione
 """, years=(year,))
 
-df_enti_seed = load_clean("siope_anag_enti_seed", [year], prefix="siope/")
+df_enti_seed = load_anagrafica_enti()
 df_enti_seed = df_enti_seed[["codice_ente", "popolazione"]].copy()
 df_enti_seed["popolazione"] = pd.to_numeric(df_enti_seed["popolazione"], errors="coerce")
 
