@@ -2,12 +2,10 @@
 
 from __future__ import annotations
 
-import streamlit as st
 from pathlib import Path
 
+import streamlit as st
 from lab_connectors.duckdb.queries import (
-    load_clean,
-    load_mart_flat as _load_mart_flat,
     query_clean,
     years_from_registry,
 )
@@ -24,10 +22,6 @@ _registry_by_slug = {ds.slug: ds for ds in _registry.datasets}
 
 # ── bilancio unificato ──────────────────────────────────────────────
 
-@st.cache_data(ttl=3600, show_spinner="Caricamento bilancio…")
-def load_bilancio(years: tuple[int, ...] = tuple(YEARS)):
-    return load_clean("siope_bilancio_unificato", list(years), prefix=PREFIX)
-
 
 def query_bilancio(sql: str, years: tuple[int, ...] = tuple(YEARS)):
     return query_clean("siope_bilancio_unificato", sql, list(years), prefix=PREFIX)
@@ -35,20 +29,12 @@ def query_bilancio(sql: str, years: tuple[int, ...] = tuple(YEARS)):
 
 # ── entrate ─────────────────────────────────────────────────────────
 
-@st.cache_data(ttl=3600, show_spinner="Caricamento entrate…")
-def load_entrate(years: tuple[int, ...] = tuple(YEARS)):
-    return load_clean("siope_entrate", list(years), prefix=PREFIX)
-
 
 def query_entrate(sql: str, years: tuple[int, ...] = tuple(YEARS)):
     return query_clean("siope_entrate", sql, list(years), prefix=PREFIX)
 
 
 # ── uscite ──────────────────────────────────────────────────────────
-
-@st.cache_data(ttl=3600, show_spinner="Caricamento uscite…")
-def load_uscite(years: tuple[int, ...] = tuple(YEARS)):
-    return load_clean("siope_uscite", list(years), prefix=PREFIX)
 
 
 def query_uscite(sql: str, years: tuple[int, ...] = tuple(YEARS)):
@@ -66,20 +52,6 @@ _SEED_SLUGS = [
     "siope_anag_reg_prov_seed",
     "siope_anag_sottocomparti_seed",
 ]
-
-
-@st.cache_data(ttl=3600, show_spinner="Caricamento anagrafiche…")
-def load_seeds():
-    import pandas as pd
-
-    frames = []
-    for slug in _SEED_SLUGS:
-        try:
-            df = load_clean(slug, [2026], prefix=PREFIX)
-            frames.append(df)
-        except Exception:
-            pass
-    return pd.concat(frames, ignore_index=True) if frames else pd.DataFrame()
 
 
 @st.cache_data(ttl=3600, show_spinner=False)
